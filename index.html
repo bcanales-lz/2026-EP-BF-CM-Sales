@@ -231,43 +231,44 @@ const PERIODS = {
 };
 
 // Creatives — Since Launch Nov 16–29. [name, spend, imp, clicks, freq, platformRoas]
+// Reddit ad-level frequency: Reddit Ads API (AD_ID breakdown, America/Los_Angeles, Nov 16–29, pulled Nov 30). Meta: Meta Ads API.
 const CREATIVES = [
-  {key:'rOP', title:'Reddit Prospecting · Older Parents', freq:false, ads:[
-    ['Wrong Hands 30s (evergreen)',              824.35, 26758, 200, 0, 2.43],
-    ['Wrong Hands 15s (evergreen)',              937.69, 28974, 213, 0, 0.70],
-    ['Wrong Hands 6s (evergreen)',               730.60, 22283, 201, 0, 0.00],
-    ['Newborn · A60+ (Text Msg)',               1147.35, 37947, 240, 0, 0.06],
-    ['Grandparents & Grandkids · A60+',          825.79, 27374, 196, 0, 1.69],
-    ['Grandma with Baby (Legal Hand)',           626.59, 19078, 149, 0, 3.24],
-    ['SMB with Laptop · Affordable Attorney UI', 529.42, 17121, 127, 0, 0.05]]},
-  {key:'rFB', title:'Reddit Prospecting · Family Builders / Sandwich Gen', freq:false, ads:[
-    ['Wrong Hands 15s (evergreen)',             1302.94, 40931, 319, 0, 0.17],
-    ['Wrong Hands 6s (evergreen)',              1040.12, 33105, 262, 0, 0.89],
-    ['Wrong Hands 30s (evergreen)',              718.07, 23100, 202, 0, 0.84],
-    ['Newborn (Text Msg)',                       965.29, 34325, 220, 0, 2.14],
-    ['Grandparents & Grandkids',                 755.83, 26344, 203, 0, 1.28],
-    ['Grandma with Baby (Legal Hand)',           814.05, 26678, 154, 0, 0.19],
-    ['SMB with Laptop · Affordable Attorney UI', 607.75, 20153, 129, 0, 0.63]]},
-  {key:'rKW', title:'Reddit Prospecting · Keywords/Communities (BFCM)', freq:false, ads:[
-    ['Grandbaby · Older Parents (Text Msg) · BFCM',          2390.04, 73337, 481, 0, 1.27],
-    ['Wrong Hands 30s · BFCM',                               2142.54, 63240, 461, 0, 1.25],
-    ['Family Dinner · Sandwich Gen (Lifestyle) · BFCM',      2100.65, 61549, 417, 0, 0.41],
-    ['Grandma Grandchild Hug · Older Parents · BFCM',        1976.82, 59149, 439, 0, 1.42],
-    ['Wrong Hands 15s · BFCM',                               1683.95, 47977, 365, 0, 0.96],
-    ['Dishes · Sandwich Gen (Text Msg) · BFCM',              1597.34, 47170, 290, 0, 0.77],
-    ['Wrong Hands 6s · BFCM',                                1237.07, 34927, 262, 0, 1.29]]},
-  {key:'rMX', title:'Reddit Prospecting Max', freq:false, ads:[
-    ['Asset Group 1 (dynamic, all creatives)',  26305.09, 1010997, 5972, 0, 0.52]]},
-  {key:'rRT', title:'Reddit Retargeting · EP Page/Cart Abandoners', freq:false, ads:[
-    ['Mom & Baby (Legal Hand)',                  307.74, 11005, 60, 0, 0.05],
-    ['Grandma & Grandkid · A60+',                305.85, 10605, 62, 0, 0.00],
-    ['Grandpa & Granddaughter (Trustpilot)',     304.36, 10644, 69, 0, 1.39],
-    ['Plain Background (Trustpilot graphic)',    185.20,  6096, 28, 0, 0.00]]},
-  {key:'rRB', title:'Reddit Retargeting · EP Page/Cart (BFCM)', freq:false, ads:[
-    ['20% Off Holiday Sale (Text Only)',         473.80, 16255, 81, 0, 0.00],
-    ['Soccer Mom · Sandwich Gen (Push Notif)',   328.75, 11408, 67, 0, 4.52],
-    ['Young Mom at Home · Family Builders (Push Notif)', 312.64, 10634, 58, 0, 0.00],
-    ['Holiday Hug · Older Parents (Push Notif)', 303.46, 10013, 51, 0, 0.06]]},
+  {key:'rOP', title:'Reddit Prospecting · Older Parents', freq:true, ads:[
+    ['Wrong Hands 30s (evergreen)',              824.35, 26758, 200, 1.37, 2.43],
+    ['Wrong Hands 15s (evergreen)',              937.69, 28974, 213, 1.35, 0.70],
+    ['Wrong Hands 6s (evergreen)',               730.60, 22283, 201, 1.29, 0.00],
+    ['Newborn · A60+ (Text Msg)',               1147.35, 37947, 240, 1.28, 0.06],
+    ['Grandparents & Grandkids · A60+',          825.79, 27374, 196, 1.24, 1.69],
+    ['Grandma with Baby (Legal Hand)',           626.59, 19078, 149, 1.19, 3.24],
+    ['SMB with Laptop · Affordable Attorney UI', 529.42, 17121, 127, 1.22, 0.05]]},
+  {key:'rFB', title:'Reddit Prospecting · Family Builders / Sandwich Gen', freq:true, ads:[
+    ['Wrong Hands 15s (evergreen)',             1302.94, 40931, 319, 1.32, 0.17],
+    ['Wrong Hands 6s (evergreen)',              1040.12, 33105, 262, 1.31, 0.89],
+    ['Wrong Hands 30s (evergreen)',              718.07, 23100, 202, 1.22, 0.84],
+    ['Newborn (Text Msg)',                       965.29, 34325, 220, 1.26, 2.14],
+    ['Grandparents & Grandkids',                 755.83, 26344, 203, 1.20, 1.28],
+    ['Grandma with Baby (Legal Hand)',           814.05, 26678, 154, 1.24, 0.19],
+    ['SMB with Laptop · Affordable Attorney UI', 607.75, 20153, 129, 1.21, 0.63]]},
+  {key:'rKW', title:'Reddit Prospecting · Keywords/Communities (BFCM)', freq:true, ads:[
+    ['Grandbaby · Older Parents (Text Msg) · BFCM',          2390.04, 73337, 481, 1.61, 1.27],
+    ['Wrong Hands 30s · BFCM',                               2142.54, 63240, 461, 1.61, 1.25],
+    ['Family Dinner · Sandwich Gen (Lifestyle) · BFCM',      2100.65, 61549, 417, 1.47, 0.41],
+    ['Grandma Grandchild Hug · Older Parents · BFCM',        1976.82, 59149, 439, 1.46, 1.42],
+    ['Wrong Hands 15s · BFCM',                               1683.95, 47977, 365, 1.57, 0.96],
+    ['Dishes · Sandwich Gen (Text Msg) · BFCM',              1597.34, 47170, 290, 1.34, 0.77],
+    ['Wrong Hands 6s · BFCM',                                1237.07, 34927, 262, 1.48, 1.29]]},
+  {key:'rMX', title:'Reddit Prospecting Max', freq:true, ads:[
+    ['Asset Group 1 (dynamic, all creatives)',  26305.09, 1010997, 5972, 1.63, 0.52]]},
+  {key:'rRT', title:'Reddit Retargeting · EP Page/Cart Abandoners', freq:true, ads:[
+    ['Mom & Baby (Legal Hand)',                  307.74, 11005, 60, 2.55, 0.05],
+    ['Grandma & Grandkid · A60+',                305.85, 10605, 62, 2.52, 0.00],
+    ['Grandpa & Granddaughter (Trustpilot)',     304.36, 10644, 69, 2.48, 1.39],
+    ['Plain Background (Trustpilot graphic)',    185.20,  6096, 28, 1.83, 0.00]]},
+  {key:'rRB', title:'Reddit Retargeting · EP Page/Cart (BFCM)', freq:true, ads:[
+    ['20% Off Holiday Sale (Text Only)',         473.80, 16255, 81, 4.07, 0.00],
+    ['Soccer Mom · Sandwich Gen (Push Notif)',   328.75, 11408, 67, 3.20, 4.52],
+    ['Young Mom at Home · Family Builders (Push Notif)', 312.64, 10634, 58, 2.82, 0.00],
+    ['Holiday Hug · Older Parents (Push Notif)', 303.46, 10013, 51, 2.94, 0.06]]},
   {key:'mAS', title:'Meta ASC Prospecting · Personal Services', freq:true, ads:[
     ['Family Heirloom · FB/Sandwich Gen (Text Msg)', 6843.26, 273863, 1022, 2.24, 0.10],
     ['Baby Photo · Older Parents (Text Msg)',        3236.88, 157383,  852, 1.74, 0.07]]},
