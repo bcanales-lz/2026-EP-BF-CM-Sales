@@ -301,7 +301,7 @@ const BUCKETS = [
   {id:'mRET', label:'Meta Retargeting',   channel:'meta',   type:'RET', color:'#0a5bc4', keys:['mRT','mRB']}
 ];
 
-var CHARTS={}, CUR_KEY='l7d', CUR_TAB='s';
+var CHARTS={}, CUR_KEY='sl', CUR_TAB='s';
 
 function fmt$(n){return n>=1e6?'$'+(n/1e6).toFixed(1)+'M':n>=1000?'$'+(n/1000).toFixed(1)+'k':'$'+n.toFixed(0);}
 function fmtFull$(n){return'$'+Math.round(n).toLocaleString('en-US');}
@@ -494,7 +494,7 @@ function renderCharts(){
   }
 }
 
-setPeriod('l7d');
+setPeriod('sl');
 </script>
 </body>
 </html>
