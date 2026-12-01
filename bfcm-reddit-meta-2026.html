@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reddit &amp; Meta – Black Friday / Cyber Monday 2026</title>
+<style>
+:root{color-scheme:light;--bg1:#ffffff;--bg2:#f5f5f3;--bg3:#eeede8;--bgi:#e6f1fb;--bgs:#eaf3de;--bgw:#faeeda;--bgd:#fcebeb;--bgr:#fff0ee;--tx1:#2c2c2a;--tx2:#5f5e5a;--tx3:#888780;--txi:#185fa5;--txs:#3b6d11;--txw:#854f0b;--txd:#a32d2d;--bdr:rgba(44,44,42,0.15);--bdr2:rgba(44,44,42,0.28);--r1:8px;--r2:12px;--font:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font);background:var(--bg3);color:var(--tx1);min-height:100vh;padding:20px 16px;}
+.wrap{max-width:960px;margin:0 auto;}
+.hdr{padding:0 0 .75rem;}
+.hdr-row{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:4px;}
+.hdr-title{font-size:20px;font-weight:500;color:var(--tx1);margin-top:2px;}
+.hdr-sub{font-size:12px;color:var(--tx2);margin-bottom:2px;}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.btn-p{background:var(--bg2);border:1px solid var(--bdr2);border-radius:6px;padding:5px 10px;font-size:11px;font-family:var(--font);cursor:pointer;color:var(--tx2);font-weight:500;transition:all .15s;}
+.btn-p:hover{background:var(--bg3);color:var(--tx1);}
+.btn-p.on{background:#378ADD;color:#fff;border-color:#378ADD;}
+.chip{display:inline-block;font-size:10px;font-weight:500;padding:3px 9px;border-radius:4px;white-space:nowrap;}
+.chip-g{background:var(--bgs);color:var(--txs);}
+.chip-s{background:var(--bg2);color:var(--tx2);border:1px solid var(--bdr);}
+.chip-w{background:var(--bgw);color:var(--txw);}
+.chip-r{background:var(--bgr);color:#c0392b;border:1px solid rgba(192,57,43,.2);}
+.chip-b{background:var(--bgi);color:var(--txi);}
+.pending{background:var(--bgw);border:1px solid rgba(133,79,11,.25);border-radius:var(--r1);padding:.5rem 1rem;font-size:12px;color:var(--txw);margin-bottom:12px;line-height:1.45;}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:1rem 0;}
+.tile{background:var(--bg2);border-radius:var(--r1);padding:.875rem 1rem;}
+.tile-l{font-size:11px;color:var(--tx2);margin:0 0 3px;}
+.tile-v{font-size:19px;font-weight:500;margin:0;color:var(--tx1);}
+.tile-v.muted{color:var(--tx3);}
+.tabs{border-bottom:1px solid var(--bdr);margin:.25rem 0 0;}
+.tabs-row{display:flex;flex-wrap:wrap;}
+.tab{background:none;border:none;border-bottom:2px solid transparent;padding:9px 14px;font-size:13px;color:var(--tx2);cursor:pointer;font-family:var(--font);transition:color .15s;}
+.tab:hover{color:var(--tx1);}
+.tab.on{border-bottom-color:var(--tx1);color:var(--tx1);font-weight:500;}
+.pane{display:none;padding:.875rem 0;}
+.pane.on{display:block;}
+.card{background:var(--bg1);border:1px solid var(--bdr);border-radius:var(--r2);padding:1rem 1.25rem;margin-bottom:12px;}
+.card-h{font-size:13px;font-weight:500;margin:0 0 10px;color:var(--tx1);}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.inset{background:var(--bg2);border-radius:var(--r1);padding:.75rem 1rem;}
+.inset-l{font-size:11px;color:var(--tx2);margin:0 0 2px;}
+.inset-v{font-size:16px;font-weight:500;}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px;}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:middle;flex-shrink:0;}
+.foot{font-size:11px;color:var(--tx2);margin:8px 0 0;line-height:1.5;}
+.tile-d{font-size:11px;margin:3px 0 0;height:14px;}
+.dup{color:var(--txs);font-weight:500;}
+.ddn{color:var(--txd);font-weight:500;}
+.wow-up{color:var(--txs);font-size:10px;font-weight:600;white-space:nowrap;}
+.wow-dn{color:var(--txd);font-size:10px;font-weight:600;white-space:nowrap;}
+.wow-new{color:var(--tx3);font-size:10px;font-style:italic;}
+.section-label{font-size:11px;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 8px;padding-left:2px;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{font-size:11px;color:var(--tx2);font-weight:500;padding:7px 8px;text-align:left;border-bottom:1px solid var(--bdr);white-space:nowrap;}
+th.r{text-align:right;}
+td{padding:7px 8px;border-bottom:1px solid var(--bdr);color:var(--tx1);vertical-align:middle;}
+td.r{text-align:right;}
+tr:last-child td{border-bottom:none;}
+tr.camp td{background:var(--bg2);font-weight:600;font-size:11px;color:var(--tx2);}
+.note{background:var(--bgi);border:1px solid rgba(24,95,165,.2);border-radius:var(--r1);padding:.5rem .875rem;font-size:11px;color:var(--txi);margin-bottom:12px;line-height:1.45;}
+.wow-list{list-style:none;font-size:12px;line-height:1.55;}
+.wow-list li{padding:6px 0;border-bottom:1px solid var(--bdr);}
+.wow-list li:last-child{border-bottom:none;}
+@media(max-width:600px){.g2{grid-template-columns:1fr;}.tiles{grid-template-columns:repeat(2,1fr);}.mini-grid{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hdr">
+  <div class="hdr-row">
+    <div>
+      <p class="hdr-sub">Reddit Ads + Meta Ads &middot; Estate Planning &middot; <span style="color:var(--tx3);">Rockerbox MTA &middot; Updated Nov 30, 2026 (data through Nov 29)</span></p>
+      <p class="hdr-title">Reddit &amp; Meta &ndash; Black Friday / Cyber Monday 2026</p>
+      <p class="hdr-sub" style="margin-top:3px;">Sale window: Nov 16 &ndash; Dec 13, 2026</p>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+      <div class="ctrl">
+        <button class="btn-p" id="bp-sl" onclick="setPeriod('sl')">Since Launch</button>
+        <button class="btn-p" id="bp-l7d" onclick="setPeriod('l7d')">Last 7D</button>
+        <button class="btn-p" id="bp-p7d" onclick="setPeriod('p7d')">Prior 7D</button>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
+        <span id="rangeLabel" style="font-size:11px;color:var(--tx3);"></span>
+        <span class="chip chip-r">Reddit</span>
+        <span class="chip chip-b">Meta</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pending" id="metaPending"><strong>Meta MTA pending.</strong> One or more Meta ad sets are missing Rockerbox MTA for this view. Tiles leave them out.</div>
+
+<div class="tiles">
+  <div class="tile"><p class="tile-l">Total spend</p><p class="tile-v muted" id="t-spend">—</p><p class="tile-d" id="d-spend"></p></div>
+  <div class="tile"><p class="tile-l">Impressions</p><p class="tile-v muted" id="t-imp">—</p><p class="tile-d" id="d-imp"></p></div>
+  <div class="tile"><p class="tile-l">CTR</p><p class="tile-v muted" id="t-ctr">—</p><p class="tile-d" id="d-ctr"></p></div>
+  <div class="tile"><p class="tile-l" id="l-conv">MTA Conversions</p><p class="tile-v muted" id="t-conv">—</p><p class="tile-d" id="d-conv"></p></div>
+  <div class="tile"><p class="tile-l" id="l-ltv">Revenue (MTA)</p><p class="tile-v muted" id="t-ltv">—</p><p class="tile-d" id="d-ltv"></p></div>
+  <div class="tile"><p class="tile-l" id="l-roas">ROAS (MTA)</p><p class="tile-v muted" id="t-roas">—</p><p class="tile-d" id="d-roas"></p></div>
+</div>
+
+<div class="tabs"><div class="tabs-row">
+  <button class="tab on" id="tb-s" onclick="showTab('s')">Overview</button>
+  <button class="tab" id="tb-p" onclick="showTab('p')">Ad Set Performance</button>
+  <button class="tab" id="tb-c" onclick="showTab('c')">Creative Performance</button>
+</div></div>
+
+<!-- Overview -->
+<div class="pane on" id="c-s">
+  <div class="card" id="wowCard" style="display:none;">
+    <p class="card-h">Week-over-week ROAS <span style="font-size:11px;font-weight:400;color:var(--tx3);">&mdash; Last 7D (Nov 23&ndash;29) vs Prior 7D (Nov 16&ndash;22)</span></p>
+    <ul class="wow-list" id="wowList"></ul>
+    <p class="foot">Thanksgiving (Nov 26) fell in the most recent week; holiday traffic dips usually soften prospecting efficiency for 1&ndash;2 days. Retargeting runs on low conversion volume (&lt;3 MTA conversions a week), so its WoW swings are directional.</p>
+  </div>
+  <div class="card">
+    <p class="card-h">Channel &times; funnel breakdown</p>
+    <p class="section-label">Prospecting</p>
+    <div class="g2" id="cardsPRS" style="margin-bottom:12px;"></div>
+    <p class="section-label">Retargeting</p>
+    <div class="g2" id="cardsRET"></div>
+    <p class="foot" id="cardFoot"></p>
+  </div>
+  <div class="card">
+    <p class="card-h">Spend vs MTA ROAS by bucket</p>
+    <div style="position:relative;height:220px;"><canvas id="roasChart"></canvas></div>
+  </div>
+</div>
+
+<!-- Ad set -->
+<div class="pane" id="c-p">
+  <div class="card">
+    <p class="card-h">Ad set performance</p>
+    <div style="overflow-x:auto;"><table>
+      <thead><tr>
+        <th style="min-width:170px;">Ad set</th><th>Channel</th><th>Type</th>
+        <th class="r">Spend</th><th class="r">Impr.</th><th class="r">Reach</th>
+        <th class="r">Freq</th><th class="r">CPM</th><th class="r">CTR</th>
+        <th class="r">MTA Conv.</th><th class="r">Rev. (MTA)</th>
+        <th class="r">ROAS&dagger;</th>
+      </tr></thead>
+      <tbody id="adsetTbody"></tbody>
+    </table></div>
+    <p class="foot">&dagger; Ad set ROAS = Rockerbox MTA revenue &divide; Rockerbox spend. Never platform-reported conversions. Spend, MTA conversions and revenue for all 10 ad sets come from Rockerbox exports (Nov 16&ndash;29). Impressions, reach, frequency, CPM and CTR come from the Reddit and Meta Ads APIs.</p>
+  </div>
+  <div class="card">
+    <p class="card-h">MTA conversions vs ROAS by ad set</p>
+    <div style="position:relative;height:260px;"><canvas id="perfChart"></canvas></div>
+  </div>
+</div>
+
+<!-- Creative -->
+<div class="pane" id="c-c">
+  <div class="note">Creative data covers <strong>Since Launch (Nov 16&ndash;29)</strong> for every period view. Creative ROAS is <strong>platform-reported, not MTA</strong>: Reddit <em>conversion_roas</em> (Reddit Ads API) and Meta <em>website_purchase_roas</em> (Meta Ads API). Low-spend ads (&lt;$50) can show inflated ROAS. Reddit Max serves one dynamic asset group, so it has no ad-level split.</div>
+  <div id="creativeSections"></div>
+  <div class="card">
+    <p class="card-h" style="margin-bottom:10px;">CTR by creative <span style="font-size:11px;font-weight:400;color:var(--tx3);">&mdash; ads with $100+ spend, sorted desc</span></p>
+    <div style="position:relative;height:560px;"><canvas id="ctrChart"></canvas></div>
+  </div>
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
+<script>
+/* ================================================================
+  BFCM 2026 — Estate Planning — Reddit + Meta
+  SOURCES
+   conv / ltv (MTA revenue) / ROAS : Rockerbox MTA export (Order Completed - All Customers - Modeled Multi-Touch).
+       Reddit + Meta RET + Meta ASC rows from daily Rockerbox exports uploaded Nov 30 (Nov 16-29).
+   Spend: Rockerbox spend for all ad sets.
+   Reddit spend : Rockerbox spend column. Reddit imp/clicks/reach/freq : Reddit Ads API (account t2_9a8zy1p8).
+   Meta spend/imp/clicks/reach/freq : Meta Ads API (account 102997199796606).
+   Creative ROAS : platform only. Never mixed with MTA.
+  TO REFRESH: update PERIODS values. Each adset row = [spend, imp, clicks, reach, freq, conv, ltv]
+   (conv/ltv = null when MTA not yet available).
+================================================================ */
+
+const ADSETS = {
+  rOP:{label:'Reddit PRS - Older Parents',            channel:'reddit', type:'PRS', camp:'Reddit PROS Qstart',  color:'#FF4500', tier5:'red_ps_prs_..._ep-olderparents'},
+  rFB:{label:'Reddit PRS - Family Builders / Sandwich',channel:'reddit', type:'PRS', camp:'Reddit PROS Qstart',  color:'#FF6534', tier5:'red_ps_prs_..._ep-familybuilders/sandwichgeneration'},
+  rKW:{label:'Reddit PRS - Keywords/Communities (BFCM)',channel:'reddit',type:'PRS', camp:'Reddit PROS Qstart',  color:'#E8590C', tier5:'red_ps_prs_..._ep-keywords/communities-bfcm'},
+  rMX:{label:'Reddit PRS Max',                         channel:'reddit', type:'PRS', camp:'Reddit PROS Max',     color:'#FF8C00', tier5:'lz_ao_pbmih_mid_..._reddit-pros-ps-redditmax-qstart'},
+  rRT:{label:'Reddit RET - EP Page/Cart Abandoners',   channel:'reddit', type:'RET', camp:'Reddit RET',          color:'#c0392b', tier5:'red_ps_ret_..._eppage/cartabandoners'},
+  rRB:{label:'Reddit RET - EP Page/Cart (BFCM)',       channel:'reddit', type:'RET', camp:'Reddit RET',          color:'#922b21', tier5:'red_ps_ret_..._eppage/cartabandoners-bfcm'},
+  mAS:{label:'Meta ASC - Personal Services',           channel:'meta',   type:'PRS', camp:'Meta ASC Prospecting',color:'#5b9bd5', tier5:'fb_ps_prs_..._asc-personalservices'},
+  mAB:{label:'Meta ASC - Personal Services (BFCM)',    channel:'meta',   type:'PRS', camp:'Meta ASC Prospecting',color:'#2473ae', tier5:'fb_ps_prs_..._asc-personalservices-bfcm'},
+  mRT:{label:'Meta RET - EP Page/Cart Abandoners',     channel:'meta',   type:'RET', camp:'Meta Retargeting',    color:'#0a5bc4', tier5:'fb_ps_ret_..._eppage/cartabandoners'},
+  mRB:{label:'Meta RET - EP Page/Cart (BFCM)',         channel:'meta',   type:'RET', camp:'Meta Retargeting',    color:'#06357a', tier5:'fb_ps_ret_..._eppage/cartabandoners-bfcm'}
+};
+
+//                spend      imp      clicks  reach   freq    conv   ltv
+const PERIODS = {
+  sl:{label:'Since Launch', range:'Nov 16 – Nov 29, 2026', rows:{
+    rOP:[ 5619.55, 179535, 1326,  89059, 2.016, 18.34,  3823.17],
+    rFB:[ 6212.01, 204636, 1489, 109955, 1.861, 18.23,  3810.51],
+    rKW:[12889.08, 387349, 2715, 144742, 2.676, 26.47,  6165.35],
+    rMX:[26075.34,1010998, 5972, 619526, 1.632, 77.97, 17676.16],
+    rRT:[ 1103.79,  38350,  219,   7515, 5.103,  2.80,   548.53],
+    rRB:[ 1398.38,  48310,  257,   6520, 7.410,  1.03,    77.49],
+    mAS:[10346.68, 431246, 1874, 185713, 2.322, 13.15, 3149.55],
+    mAB:[18683.97, 789222, 3470, 281949, 2.799, 33.54, 9881.77],
+    mRT:[ 1065.68,  44319,  245,  13417, 3.303, 0.62, 18.05],
+    mRB:[ 2986.47, 126018,  717,  20687, 6.092, 5.92, 1518.91]}},
+  l7d:{label:'Last 7D', range:'Nov 23 – Nov 29, 2026', rows:{
+    rOP:[ 2685.83,  86148,  663,  49003, 1.758,  7.55,  1707.46],
+    rFB:[ 2936.52,  96818,  705,  56770, 1.705,  8.32,  1932.96],
+    rKW:[ 6351.68, 191705, 1327,  75179, 2.550, 15.04,  3870.60],
+    rMX:[13549.25, 500993, 3018, 280277, 1.787, 31.99,  7526.38],
+    rRT:[  518.57,  18274,   96,   5163, 3.539,  0.90,   117.27],
+    rRB:[  637.82,  21460,  106,   4168, 5.149,  0.84,    69.22],
+    mAS:[ 3770.18, 145678,  620,  59798, 2.436,  4.03, 1175.67],
+    mAB:[ 6646.76, 254562, 1201, 101226, 2.515,  6.43, 2187.47],
+    mRT:[  450.76,  16839,  107,   4660, 3.614, 0.00, 0.00],
+    mRB:[  739.88,  26771,  191,   6597, 4.058, 1.00, 3.45]}},
+  p7d:{label:'Prior 7D', range:'Nov 16 – Nov 22, 2026', rows:{
+    rOP:[ 2933.72,  93387,  663,  54139, 1.725, 10.78,  2115.72],
+    rFB:[ 3275.49, 107818,  784,  67534, 1.596,  9.90,  1877.56],
+    rKW:[ 6537.40, 195644, 1388,  94124, 2.079, 11.43,  2294.74],
+    rMX:[12526.09, 510005, 2954, 365509, 1.395, 45.98, 10149.78],
+    rRT:[  585.22,  20076,  123,   5862, 3.425,  1.90,   431.26],
+    rRB:[  760.57,  26850,  151,   5294, 5.072,  0.18,     8.27],
+    mAS:[ 6576.50, 285568, 1254, 141427, 2.019,  9.12, 1973.88],
+    mAB:[12037.21, 534659, 2269, 213475, 2.505, 27.11, 7694.30],
+    mRT:[  614.92,  27480,  138,  10767, 2.552, 0.62, 18.05],
+    mRB:[ 2246.59,  99247,  526,  18745, 5.295, 4.92, 1515.46]}}
+};
+
+// Creatives — Since Launch Nov 16–29. [name, spend, imp, clicks, freq, platformRoas]
+const CREATIVES = [
+  {key:'rOP', title:'Reddit Prospecting · Older Parents', freq:false, ads:[
+    ['Wrong Hands 30s (evergreen)',              824.35, 26758, 200, 0, 2.43],
+    ['Wrong Hands 15s (evergreen)',              937.69, 28974, 213, 0, 0.70],
+    ['Wrong Hands 6s (evergreen)',               730.60, 22283, 201, 0, 0.00],
+    ['Newborn · A60+ (Text Msg)',               1147.35, 37947, 240, 0, 0.06],
+    ['Grandparents & Grandkids · A60+',          825.79, 27374, 196, 0, 1.69],
+    ['Grandma with Baby (Legal Hand)',           626.59, 19078, 149, 0, 3.24],
+    ['SMB with Laptop · Affordable Attorney UI', 529.42, 17121, 127, 0, 0.05]]},
+  {key:'rFB', title:'Reddit Prospecting · Family Builders / Sandwich Gen', freq:false, ads:[
+    ['Wrong Hands 15s (evergreen)',             1302.94, 40931, 319, 0, 0.17],
+    ['Wrong Hands 6s (evergreen)',              1040.12, 33105, 262, 0, 0.89],
+    ['Wrong Hands 30s (evergreen)',              718.07, 23100, 202, 0, 0.84],
+    ['Newborn (Text Msg)',                       965.29, 34325, 220, 0, 2.14],
+    ['Grandparents & Grandkids',                 755.83, 26344, 203, 0, 1.28],
+    ['Grandma with Baby (Legal Hand)',           814.05, 26678, 154, 0, 0.19],
+    ['SMB with Laptop · Affordable Attorney UI', 607.75, 20153, 129, 0, 0.63]]},
+  {key:'rKW', title:'Reddit Prospecting · Keywords/Communities (BFCM)', freq:false, ads:[
+    ['Grandbaby · Older Parents (Text Msg) · BFCM',          2390.04, 73337, 481, 0, 1.27],
+    ['Wrong Hands 30s · BFCM',                               2142.54, 63240, 461, 0, 1.25],
+    ['Family Dinner · Sandwich Gen (Lifestyle) · BFCM',      2100.65, 61549, 417, 0, 0.41],
+    ['Grandma Grandchild Hug · Older Parents · BFCM',        1976.82, 59149, 439, 0, 1.42],
+    ['Wrong Hands 15s · BFCM',                               1683.95, 47977, 365, 0, 0.96],
+    ['Dishes · Sandwich Gen (Text Msg) · BFCM',              1597.34, 47170, 290, 0, 0.77],
+    ['Wrong Hands 6s · BFCM',                                1237.07, 34927, 262, 0, 1.29]]},
+  {key:'rMX', title:'Reddit Prospecting Max', freq:false, ads:[
+    ['Asset Group 1 (dynamic, all creatives)',  26305.09, 1010997, 5972, 0, 0.52]]},
+  {key:'rRT', title:'Reddit Retargeting · EP Page/Cart Abandoners', freq:false, ads:[
+    ['Mom & Baby (Legal Hand)',                  307.74, 11005, 60, 0, 0.05],
+    ['Grandma & Grandkid · A60+',                305.85, 10605, 62, 0, 0.00],
+    ['Grandpa & Granddaughter (Trustpilot)',     304.36, 10644, 69, 0, 1.39],
+    ['Plain Background (Trustpilot graphic)',    185.20,  6096, 28, 0, 0.00]]},
+  {key:'rRB', title:'Reddit Retargeting · EP Page/Cart (BFCM)', freq:false, ads:[
+    ['20% Off Holiday Sale (Text Only)',         473.80, 16255, 81, 0, 0.00],
+    ['Soccer Mom · Sandwich Gen (Push Notif)',   328.75, 11408, 67, 0, 4.52],
+    ['Young Mom at Home · Family Builders (Push Notif)', 312.64, 10634, 58, 0, 0.00],
+    ['Holiday Hug · Older Parents (Push Notif)', 303.46, 10013, 51, 0, 0.06]]},
+  {key:'mAS', title:'Meta ASC Prospecting · Personal Services', freq:true, ads:[
+    ['Family Heirloom · FB/Sandwich Gen (Text Msg)', 6843.26, 273863, 1022, 2.24, 0.10],
+    ['Baby Photo · Older Parents (Text Msg)',        3236.88, 157383,  852, 1.74, 0.07]]},
+  {key:'mAB', title:'Meta ASC Prospecting · Personal Services (BFCM)', freq:true, ads:[
+    ['Wrong Hands 6s · BFCM',                        6889.39, 287240, 1258, 2.40, 0.88],
+    ['Wrong Hands 15s · BFCM',                       2935.65, 124084,  526, 1.87, 0.77],
+    ['Wrong Hands 30s · BFCM',                       2577.13,  93978,  503, 1.69, 0.44],
+    ['Grandma Grandchild Hug · Older Parents · BFCM',2427.82,  93372,  522, 1.65, 0.40],
+    ['Family Dinner · Sandwich Gen · BFCM',          1717.62,  85361,  297, 1.68, 0.30],
+    ['Dishes · Sandwich Gen (Text Msg) · BFCM',      1323.24,  53066,  180, 1.51, 0.26],
+    ['Grandbaby · Older Parents (Text Msg) · BFCM',  1201.05,  52120,  184, 1.42, 0.44]]},
+  {key:'mRT', title:'Meta Retargeting · EP Page/Cart Abandoners', freq:true, ads:[
+    ['True/False 34s · Expensive & Complicated',     533.01, 21476, 115, 2.30, 0.02],
+    ['Baby Book · Start Your Will/Trust',            199.45,  8659,  47, 2.88, null],
+    ['User Friendly & Fast (Trustpilot)',            152.95,  7163,  30, 2.96, 0.21],
+    ['True/False 22s · Expensive & Complicated',     137.11,  4945,  46, 1.63, 0.18],
+    ['Grandpa & Granddaughter (Trustpilot)',           9.96,   505,   3, 1.91, null],
+    ['Multi-Gen Family (Lifestyle)',                   9.73,   624,   4, 2.71, null],
+    ['Dad & Daughter · Start in Minutes',              9.49,   523,   0, 2.09, 3.33],
+    ['Grandparents & Grandkids · A60+',                6.71,   424,   0, 2.00, null]]},
+  {key:'mRB', title:'Meta Retargeting · EP Page/Cart (BFCM)', freq:true, ads:[
+    ['Holiday Hug · Older Parents (Push Notif)',     1078.95, 44022, 319, 3.80, 1.30],
+    ['Young Mom at Home · Family Builders (Push Notif)', 893.66, 39167, 214, 4.27, 2.59],
+    ['20% Off Holiday Sale (Text Only)',              782.23, 32085, 130, 3.09, 0.56],
+    ['Soccer Mom · Sandwich Gen (Push Notif)',        253.61, 10744,  54, 2.67, null]]}
+];
+
+// Overview buckets
+const BUCKETS = [
+  {id:'rPRS', label:'Reddit Prospecting', channel:'reddit', type:'PRS', color:'#FF4500', keys:['rOP','rFB','rKW','rMX']},
+  {id:'mPRS', label:'Meta Prospecting',   channel:'meta',   type:'PRS', color:'#2473ae', keys:['mAS','mAB']},
+  {id:'rRET', label:'Reddit Retargeting', channel:'reddit', type:'RET', color:'#c0392b', keys:['rRT','rRB']},
+  {id:'mRET', label:'Meta Retargeting',   channel:'meta',   type:'RET', color:'#0a5bc4', keys:['mRT','mRB']}
+];
+
+var CHARTS={}, CUR_KEY='l7d', CUR_TAB='s';
+
+function fmt$(n){return n>=1e6?'$'+(n/1e6).toFixed(1)+'M':n>=1000?'$'+(n/1000).toFixed(1)+'k':'$'+n.toFixed(0);}
+function fmtFull$(n){return'$'+Math.round(n).toLocaleString('en-US');}
+function fmtBig(n){return n>=1e6?(n/1e6).toFixed(2)+'M':n>=1000?(n/1000).toFixed(0)+'k':n?String(Math.round(n)):'—';}
+function fmtRoas(n){return(n==null||isNaN(n)||!isFinite(n))?'—':n.toFixed(2)+'x';}
+function fmtPct(n){return(n==null||isNaN(n))?'—':n.toFixed(2)+'%';}
+function fmtCpm(n){return(!n)?'—':'$'+n.toFixed(2);}
+
+function rowObj(key,r){
+  var a=ADSETS[key];
+  return {key:key,label:a.label,channel:a.channel,type:a.type,camp:a.camp,color:a.color,
+    spend:r[0],imp:r[1],clicks:r[2],reach:r[3],freq:r[4],conv:r[5],ltv:r[6],
+    mta:r[5]!=null, mtaSp:(r[7]!=null?r[7]:r[0]), partial:r[7]!=null,
+    cpm:r[1]?r[0]/r[1]*1000:0, ctr:r[1]?r[2]/r[1]*100:0,
+    roas:(r[6]!=null&&r[0])?r[6]/(r[7]!=null?r[7]:r[0]):null};
+}
+function getRows(pk){var p=PERIODS[pk];return Object.keys(ADSETS).map(function(k){return rowObj(k,p.rows[k]);});}
+function agg(rows,label,extra){
+  var o={label:label,spend:0,imp:0,clicks:0,reach:0,conv:0,ltv:0,mtaSpend:0,mta:false};
+  rows.forEach(function(r){o.spend+=r.spend;o.imp+=r.imp;o.clicks+=r.clicks;o.reach+=r.reach;
+    if(r.mta){o.mta=true;o.conv+=r.conv;o.ltv+=r.ltv;o.mtaSpend+=r.mtaSp;}});
+  o.cpm=o.imp?o.spend/o.imp*1000:0; o.ctr=o.imp?o.clicks/o.imp*100:0;
+  o.freq=o.reach?o.imp/o.reach:0;
+  o.roas=o.mta&&o.mtaSpend?o.ltv/o.mtaSpend:null;
+  for(var k in extra)o[k]=extra[k];
+  return o;
+}
+function bucketRows(pk){
+  var rows=getRows(pk);
+  return BUCKETS.map(function(b){
+    return agg(rows.filter(function(r){return b.keys.indexOf(r.key)>=0;}),b.label,{id:b.id,channel:b.channel,type:b.type,color:b.color});
+  });
+}
+var SHOW_WOW=false; // WoW changes hidden per request; set true to restore
+function wow(cur,prev,cls){
+  if(!SHOW_WOW) return '';
+  if(cur==null||prev==null||!prev) return '';
+  var p=(cur-prev)/Math.abs(prev)*100;
+  return '<span class="'+(p>=0?(cls?'wow-up':'dup'):(cls?'wow-dn':'ddn'))+'">'+(p>=0?'▲':'▼')+' '+Math.abs(p).toFixed(1)+'%</span>';
+}
+
+function setPeriod(k){
+  ['sl','l7d','p7d'].forEach(function(x){document.getElementById('bp-'+x).classList.toggle('on',x===k);});
+  CUR_KEY=k; document.getElementById('rangeLabel').textContent=PERIODS[k].range;
+  renderAll();
+}
+function showTab(n){
+  ['s','p','c'].forEach(function(x){document.getElementById('c-'+x).classList.toggle('on',x===n);document.getElementById('tb-'+x).classList.toggle('on',x===n);});
+  CUR_TAB=n; setTimeout(renderCharts,40);
+}
+
+function renderAll(){
+  var rows=getRows(CUR_KEY), tot=agg(rows,'Total',{});
+  var isL7=CUR_KEY==='l7d';
+  // compare like-for-like: prior week only includes ad sets that also have MTA this week
+  var mtaKeys=rows.filter(function(r){return r.mta;}).map(function(r){return r.key;});
+  var prev=isL7?agg(getRows('p7d').map(function(r){if(mtaKeys.indexOf(r.key)<0){r=Object.assign({},r,{mta:false});}return r;}),'Prev',{}):null;
+  var metaPending=rows.some(function(r){return r.channel==='meta'&&!r.mta;});
+  var anyPartial=rows.some(function(r){return r.partial;});
+  document.getElementById('metaPending').style.display=(metaPending||anyPartial)?'block':'none';
+  var sfx=metaPending?' · excl. pending':'';
+  document.getElementById('l-conv').textContent='MTA Conversions'+sfx;
+  document.getElementById('l-ltv').textContent='Revenue (MTA)'+sfx;
+  document.getElementById('l-roas').textContent='ROAS (MTA)'+sfx;
+  function set(id,v){var el=document.getElementById(id);el.textContent=v;el.classList.toggle('muted',v==='—');}
+  set('t-spend',fmt$(tot.spend)); set('t-imp',fmtBig(tot.imp)); set('t-ctr',fmtPct(tot.ctr));
+  set('t-conv',tot.mta?Math.round(tot.conv).toLocaleString():'—');
+  set('t-ltv',tot.mta?fmt$(tot.ltv):'—'); set('t-roas',fmtRoas(tot.roas));
+  var d={spend:'',imp:'',ctr:'',conv:'',ltv:'',roas:''};
+  if(prev){d.spend=wow(tot.spend,prev.spend);d.imp=wow(tot.imp,prev.imp);d.ctr=wow(tot.ctr,prev.ctr);
+    d.conv=wow(tot.conv,prev.conv);d.ltv=wow(tot.ltv,prev.ltv);d.roas=wow(tot.roas,prev.roas);}
+  for(var k in d)document.getElementById('d-'+k).innerHTML=d[k];
+
+  renderWow(); renderCards(); renderAdsetTable(); renderCreatives();
+  setTimeout(renderCharts,60);
+}
+
+function renderWow(){
+  var cur=getRows('l7d'), pre=getRows('p7d');
+  var bc=bucketRows('l7d'), bp=bucketRows('p7d');
+  var items=[];
+  var rc=agg(cur.filter(function(r){return r.channel==='reddit';}),''), rp=agg(pre.filter(function(r){return r.channel==='reddit';}),'');
+  items.push('<strong>Reddit overall:</strong> '+fmtRoas(rp.roas)+' &rarr; '+fmtRoas(rc.roas)+' '+wow(rc.roas,rp.roas,true)+' on flat spend ('+fmt$(rp.spend)+' &rarr; '+fmt$(rc.spend)+').');
+  bc.forEach(function(b,i){
+    var p=bp[i];
+    if(!b.mta){items.push('<strong>'+b.label+':</strong> '+(p.mta?'Prior 7D MTA ROAS '+fmtRoas(p.roas)+' (Nov 16&ndash;21 only); Last 7D pending Rockerbox upload.':'MTA ROAS pending Rockerbox upload.')+' Spend '+fmt$(p.spend)+' &rarr; '+fmt$(b.spend)+' '+wow(b.spend,p.spend,true)+', CTR '+fmtPct(p.ctr)+' &rarr; '+fmtPct(b.ctr)+'.');return;}
+    var keys=BUCKETS[i].keys, parts=[];
+    keys.forEach(function(k){
+      var c=cur.filter(function(r){return r.key===k;})[0], q=pre.filter(function(r){return r.key===k;})[0];
+      parts.push(ADSETS[k].label.replace(/^(Reddit|Meta) (PRS|RET|ASC) - /,'').replace('Reddit PRS ','')+' '+fmtRoas(q.roas)+' &rarr; '+fmtRoas(c.roas)+' '+wow(c.roas,q.roas,true));
+    });
+    items.push('<strong>'+b.label+':</strong> '+fmtRoas(p.roas)+' &rarr; '+fmtRoas(b.roas)+' '+wow(b.roas,p.roas,true)+'<br><span style="color:var(--tx2);font-size:11px;">'+parts.join(' &middot; ')+'</span>');
+  });
+  document.getElementById('wowList').innerHTML=items.map(function(t){return '<li>'+t+'</li>';}).join('');
+}
+
+function buildCard(a,p){
+  var sD=p?wow(a.spend,p.spend,true):'', cD=(p&&a.mta)?wow(a.conv,p.conv,true):'', rD=(p&&a.mta)?wow(a.roas,p.roas,true):'';
+  function v(x,dl){return x+(dl?' <span style="font-size:10px;">'+dl+'</span>':'');}
+  return '<div class="inset">'
+    +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">'
+    +'<span style="font-size:12px;font-weight:500;"><span class="dot" style="background:'+a.color+';"></span>'+a.label+'</span>'
+    +'<span class="chip chip-'+(a.channel==='reddit'?'r':'b')+'">'+(a.type==='PRS'?'Prospecting':'Retargeting')+'</span></div>'
+    +'<div class="mini-grid">'
+    +'<div><div class="inset-l">Spend</div><div class="inset-v">'+v(fmt$(a.spend),sD)+'</div></div>'
+    +'<div><div class="inset-l">MTA Conv.</div><div class="inset-v">'+(a.mta?v(Math.round(a.conv),cD):'<span style="color:var(--tx3);font-size:12px;">pending</span>')+'</div></div>'
+    +'<div><div class="inset-l">MTA ROAS</div><div class="inset-v" style="color:'+(a.roas==null?'var(--tx3)':a.roas>=1?'var(--txs)':'var(--txd)')+';">'+(a.mta?v(fmtRoas(a.roas),rD):'<span style="font-size:12px;">pending</span>')+'</div></div>'
+    +'<div><div class="inset-l">Impressions</div><div class="inset-v" style="font-size:14px;">'+fmtBig(a.imp)+'</div></div>'
+    +'<div><div class="inset-l">CTR</div><div class="inset-v" style="font-size:14px;">'+fmtPct(a.ctr)+'</div></div>'
+    +'<div><div class="inset-l">CPM</div><div class="inset-v" style="font-size:14px;">'+fmtCpm(a.cpm)+'</div></div>'
+    +'</div></div>';
+}
+function renderCards(){
+  var b=bucketRows(CUR_KEY), p=CUR_KEY==='l7d'?bucketRows('p7d'):null;
+  document.getElementById('cardsPRS').innerHTML=b.filter(function(x){return x.type==='PRS';}).map(function(x){var i=b.indexOf(x);return buildCard(x,p?p[i]:null);}).join('');
+  document.getElementById('cardsRET').innerHTML=b.filter(function(x){return x.type==='RET';}).map(function(x){var i=b.indexOf(x);return buildCard(x,p?p[i]:null);}).join('');
+  document.getElementById('cardFoot').innerHTML='Reddit Prospecting = Older Parents + Family Builders/Sandwich + Keywords/Communities (BFCM) + Reddit Max. Meta Prospecting = ASC Personal Services + ASC Personal Services (BFCM). Retargeting buckets = evergreen + BFCM EP Page/Cart Abandoners ad sets. Frequency is not summed across ad sets because audiences overlap.';
+}
+
+function renderAdsetTable(){
+  var rows=getRows(CUR_KEY), prev=CUR_KEY==='l7d'?getRows('p7d'):null, html='', lastCamp='';
+  rows.forEach(function(a,i){
+    if(a.camp!==lastCamp){
+      var cr=rows.filter(function(r){return r.camp===a.camp;}), c=agg(cr,a.camp), cp=prev?agg(prev.filter(function(r){return r.camp===a.camp;}),''):null;
+      html+='<tr class="camp"><td colspan="3">'+a.camp+'</td><td class="r">'+fmtFull$(c.spend)+'</td><td class="r">'+fmtBig(c.imp)+'</td><td class="r">—</td><td class="r">—</td><td class="r">'+fmtCpm(c.cpm)+'</td><td class="r">'+fmtPct(c.ctr)+'</td><td class="r">'+(c.mta?Math.round(c.conv):'—')+'</td><td class="r">'+(c.mta?fmtFull$(c.ltv):'—')+'</td><td class="r">'+fmtRoas(c.roas)+'</td></tr>';
+      lastCamp=a.camp;
+    }
+    var w='—'; if(prev&&a.mta){w=wow(a.roas,prev[i].roas,true)||'—';}
+    html+='<tr><td><span style="font-size:11px;font-weight:500;"><span class="dot" style="background:'+a.color+';"></span>'+a.label+'</span></td>'
+      +'<td><span class="chip chip-'+(a.channel==='reddit'?'r':'b')+'">'+(a.channel==='reddit'?'Reddit':'Meta')+'</span></td>'
+      +'<td><span class="chip chip-'+(a.type==='PRS'?'g':'s')+'">'+a.type+'</span></td>'
+      +'<td class="r">'+fmtFull$(a.spend)+'</td><td class="r">'+fmtBig(a.imp)+'</td><td class="r">'+fmtBig(a.reach)+'</td>'
+      +'<td class="r">'+(a.freq?a.freq.toFixed(2):'—')+'</td><td class="r">'+fmtCpm(a.cpm)+'</td><td class="r">'+fmtPct(a.ctr)+'</td>'
+      +'<td class="r">'+(a.mta?a.conv.toFixed(1):'<span style="color:var(--tx3);">pending</span>')+'</td>'
+      +'<td class="r">'+(a.mta?fmtFull$(a.ltv):'<span style="color:var(--tx3);">pending</span>')+'</td>'
+      +'<td class="r"><strong>'+fmtRoas(a.roas)+(a.partial?'*':'')+'</strong></td></tr>';
+  });
+  document.getElementById('adsetTbody').innerHTML=html;
+}
+
+function renderCreatives(){
+  var html='', group='';
+  CREATIVES.forEach(function(g){
+    var ch=ADSETS[g.key].channel, ty=ADSETS[g.key].type;
+    var grp=(ch==='reddit'?'Reddit':'Meta')+' — '+(ty==='PRS'?'Prospecting':'Retargeting');
+    if(grp!==group){html+='<p class="section-label">'+grp+'</p>';group=grp;}
+    var rows=g.ads.slice().sort(function(a,b){return b[1]-a[1];}).map(function(a){
+      var cpm=a[1]/a[2]*1000, ctr=a[3]/a[2]*100;
+      return '<tr><td style="font-weight:500;font-size:11px;">'+a[0]+'</td>'
+        +'<td class="r">'+fmtFull$(a[1])+'</td><td class="r">'+fmtBig(a[2])+'</td>'
+        +(g.freq?'<td class="r">'+(a[4]?a[4].toFixed(2):'—')+'</td>':'')
+        +'<td class="r">'+fmtCpm(cpm)+'</td><td class="r">'+fmtPct(ctr)+'</td>'
+        +'<td class="r">'+(a[5]!=null?a[5].toFixed(2)+'x':'—')+'</td></tr>';
+    }).join('');
+    html+='<div class="card" style="margin-bottom:10px;"><p class="card-h" style="font-size:12px;"><span class="dot" style="background:'+ADSETS[g.key].color+';"></span>'+g.title+'</p><div style="overflow-x:auto;"><table><thead><tr>'
+      +'<th style="min-width:220px;">Creative</th><th class="r">Spend</th><th class="r">Impr.</th>'+(g.freq?'<th class="r">Freq</th>':'')
+      +'<th class="r">CPM</th><th class="r">CTR</th><th class="r">ROAS (Platform)</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
+  });
+  document.getElementById('creativeSections').innerHTML=html;
+}
+
+function renderCharts(){
+  if(CUR_TAB==='s'){
+    var b=bucketRows(CUR_KEY), ctx=document.getElementById('roasChart');
+    if(CHARTS.roas)CHARTS.roas.destroy();
+    CHARTS.roas=new Chart(ctx,{type:'bar',data:{labels:b.map(function(x){return x.label;}),datasets:[
+      {label:'Spend',data:b.map(function(x){return x.spend;}),backgroundColor:b.map(function(x){return x.color+'99';}),borderColor:b.map(function(x){return x.color;}),borderWidth:1,borderRadius:4,yAxisID:'y'},
+      {label:'MTA ROAS',type:'line',data:b.map(function(x){return x.roas;}),borderColor:'#378ADD',backgroundColor:'transparent',spanGaps:false,pointBackgroundColor:b.map(function(x){return x.color;}),pointBorderColor:'#fff',pointBorderWidth:2,pointRadius:7,yAxisID:'y2',tension:0}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:12}},
+        tooltip:{callbacks:{label:function(c){return c.dataset.label==='Spend'?' Spend: '+fmtFull$(c.raw):' MTA ROAS: '+(c.raw==null?'pending':fmtRoas(c.raw));}}}},
+        scales:{y:{grid:{color:'rgba(0,0,0,.06)'},ticks:{callback:function(v){return fmt$(v);},font:{size:11}}},
+          y2:{position:'right',min:0,grid:{display:false},ticks:{callback:function(v){return v.toFixed(2)+'x';},font:{size:11},color:'#378ADD'}}}}});
+  }
+  if(CUR_TAB==='p'){
+    var r=getRows(CUR_KEY).filter(function(x){return x.mta;}), ctx2=document.getElementById('perfChart');
+    if(CHARTS.perf)CHARTS.perf.destroy();
+    CHARTS.perf=new Chart(ctx2,{type:'bar',data:{labels:r.map(function(x){return x.label.replace('Reddit ','');}),datasets:[
+      {label:'MTA Conversions',data:r.map(function(x){return x.conv;}),backgroundColor:r.map(function(x){return x.color+'99';}),borderColor:r.map(function(x){return x.color;}),borderWidth:1,borderRadius:4,yAxisID:'y'},
+      {label:'MTA ROAS',type:'line',data:r.map(function(x){return x.roas;}),borderColor:'#378ADD',backgroundColor:'transparent',pointBackgroundColor:r.map(function(x){return x.color;}),pointBorderColor:'#fff',pointBorderWidth:2,pointRadius:7,yAxisID:'y2',tension:0}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:12}}},
+        scales:{x:{ticks:{font:{size:10}}},y:{grid:{color:'rgba(0,0,0,.06)'},ticks:{font:{size:11}}},y2:{position:'right',min:0,grid:{display:false},ticks:{callback:function(v){return v.toFixed(2)+'x';},font:{size:11}}}}}});
+  }
+  if(CUR_TAB==='c'){
+    var list=[]; CREATIVES.forEach(function(g){g.ads.forEach(function(a){if(a[1]>=100)list.push({n:(ADSETS[g.key].channel==='reddit'?'RDT ':'META ')+ADSETS[g.key].type+' · '+a[0],ctr:a[3]/a[2]*100,c:ADSETS[g.key].color});});});
+    list.sort(function(a,b){return b.ctr-a.ctr;});
+    var ctx3=document.getElementById('ctrChart'); if(CHARTS.ctr)CHARTS.ctr.destroy();
+    CHARTS.ctr=new Chart(ctx3,{type:'bar',data:{labels:list.map(function(x){return x.n;}),datasets:[{label:'CTR',data:list.map(function(x){return x.ctr;}),backgroundColor:list.map(function(x){return x.c+'cc';}),borderRadius:3}]},
+      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return ' CTR: '+c.raw.toFixed(2)+'%';}}}},
+        scales:{x:{grid:{color:'rgba(0,0,0,.06)'},ticks:{callback:function(v){return v.toFixed(2)+'%';},font:{size:10}}},y:{grid:{display:false},ticks:{font:{size:9}}}}}});
+  }
+}
+
+setPeriod('l7d');
+</script>
+</body>
+</html>
