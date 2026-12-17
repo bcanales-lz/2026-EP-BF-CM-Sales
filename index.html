@@ -72,7 +72,7 @@ tr.camp td{background:var(--bg2);font-weight:600;font-size:11px;color:var(--tx2)
 <div class="hdr">
   <div class="hdr-row">
     <div>
-      <p class="hdr-sub">Reddit Ads + Meta Ads &middot; Estate Planning &middot; <span style="color:var(--tx3);">Rockerbox MTA &middot; Updated Dec 7, 2026 (data through Dec 5)</span></p>
+      <p class="hdr-sub">Reddit Ads + Meta Ads &middot; Estate Planning &middot; <span style="color:var(--tx3);">Rockerbox MTA &middot; Updated Dec 16, 2026 (data through Dec 15)</span></p>
       <p class="hdr-title">Reddit &amp; Meta &ndash; Black Friday / Cyber Monday 2026</p>
       <p class="hdr-sub" style="margin-top:3px;">Sale window: Nov 16 &ndash; Dec 13, 2026</p>
     </div>
@@ -113,9 +113,9 @@ tr.camp td{background:var(--bg2);font-weight:600;font-size:11px;color:var(--tx2)
 <!-- Overview -->
 <div class="pane on" id="c-s">
   <div class="card" id="wowCard" style="display:none;">
-    <p class="card-h">Week-over-week MTA ROAS <span style="font-size:11px;font-weight:400;color:var(--tx3);">&mdash; Last 7D (Nov 29&ndash;Dec 5) vs Prior 7D (Nov 22&ndash;28)</span></p>
+    <p class="card-h">Week-over-week MTA ROAS <span style="font-size:11px;font-weight:400;color:var(--tx3);">&mdash; Last 7D (Dec 9&ndash;15) vs Prior 7D (Dec 2&ndash;8)</span></p>
     <ul class="wow-list" id="wowList"></ul>
-    <p class="foot">Thanksgiving (Nov 26) fell in the prior week; holiday traffic dips usually soften prospecting efficiency for 1&ndash;2 days. Retargeting runs on low conversion volume (under 4 MTA conversions a week per ad set), so its WoW swings are directional.</p>
+    <p class="foot">The sale ended Dec 13, so Last 7D includes the final sale weekend plus 2 post-sale days; BFCM ad sets wound down Dec 14. Retargeting runs on low conversion volume (under 4 MTA conversions a week per ad set), so its WoW swings are directional.</p>
   </div>
   <div class="card">
     <p class="card-h">Channel &times; funnel breakdown</p>
@@ -145,7 +145,7 @@ tr.camp td{background:var(--bg2);font-weight:600;font-size:11px;color:var(--tx2)
       </tr></thead>
       <tbody id="adsetTbody"></tbody>
     </table></div>
-    <p class="foot">&dagger; Ad set ROAS = Rockerbox MTA revenue &divide; Rockerbox spend. Never platform-reported conversions. Spend, MTA conversions and revenue for all 10 ad sets come from Rockerbox export (Nov 16&ndash;Dec 5). Impressions, reach, frequency, CPM and CTR come from the Reddit and Meta Ads APIs.</p>
+    <p class="foot">&dagger; Ad set ROAS = Rockerbox MTA revenue &divide; Rockerbox spend. Never platform-reported conversions. Spend, MTA conversions and revenue for all 10 ad sets come from Rockerbox export (Nov 16&ndash;Dec 15). Impressions, reach, frequency, CPM and CTR come from the Reddit and Meta Ads APIs.</p>
   </div>
   <div class="card">
     <p class="card-h">MTA conversions vs ROAS by ad set</p>
@@ -155,7 +155,7 @@ tr.camp td{background:var(--bg2);font-weight:600;font-size:11px;color:var(--tx2)
 
 <!-- Creative -->
 <div class="pane" id="c-c">
-  <div class="note">Creative data covers <strong>Since Launch (Nov 16&ndash;Dec 5)</strong> for every period view. Creative ROAS is <strong>platform-reported, not MTA</strong>: Reddit <em>conversion_roas</em> (Reddit Ads API) and Meta <em>website_purchase_roas</em> (Meta Ads API). Low-spend ads (&lt;$50) can show inflated ROAS. Reddit Max serves one dynamic asset group, so it has no ad-level split.</div>
+  <div class="note">Creative data covers <strong>Since Launch (Nov 16&ndash;Dec 15)</strong> for every period view. Creative ROAS is <strong>platform-reported, not MTA</strong>: Reddit <em>conversion_roas</em> (Reddit Ads API) and Meta <em>website_purchase_roas</em> (Meta Ads API). Low-spend ads (&lt;$50) can show inflated ROAS. Reddit Max serves one dynamic asset group, so it has no ad-level split.</div>
   <div id="creativeSections"></div>
   <div class="card">
     <p class="card-h" style="margin-bottom:10px;">CTR by creative <span style="font-size:11px;font-weight:400;color:var(--tx3);">&mdash; ads with $100+ spend, sorted desc</span></p>
@@ -171,7 +171,7 @@ tr.camp td{background:var(--bg2);font-weight:600;font-size:11px;color:var(--tx2)
   BFCM 2026 — Estate Planning — Reddit + Meta
   SOURCES
    conv / ltv (MTA revenue) / ROAS : Rockerbox MTA export (Order Completed - All Customers - Modeled Multi-Touch).
-       Reddit + Meta RET + Meta ASC rows from the Rockerbox MTA export pulled Dec 7 (Nov 16 - Dec 5).
+       Reddit + Meta RET + Meta ASC rows from the Rockerbox MTA export pulled Dec 16 (Nov 16 - Dec 15).
    Spend: Rockerbox spend for all ad sets.
    Reddit spend : Rockerbox spend column. Reddit imp/clicks/reach/freq : Reddit Ads API (account t2_9a8zy1p8).
    Meta spend/imp/clicks/reach/freq : Meta Ads API (account 102997199796606).
@@ -195,117 +195,121 @@ const ADSETS = {
 
 //                spend      imp      clicks  reach   freq    conv   ltv
 const PERIODS = {
-  sl:{label:'Since Launch', range:'Nov 16 – Dec 5, 2026', rows:{
-    rOP:[  8478.11,  293622, 2073, 140377, 2.092,  34.21,   6186.98],
-    rFB:[  8729.38,  305007, 2183, 150591, 2.025,  31.31,   6646.02],
-    rKW:[ 16790.82,  525552, 3611, 184399, 2.850,  50.74,  11084.55],
-    rMX:[ 35711.06, 1445365, 8609, 856995, 1.687, 132.64,  27774.30],
-    rRT:[  1428.53,   52810,  282,   8552, 6.175,   4.34,    762.55],
-    rRB:[  1595.79,   55711,  286,   6796, 8.198,   4.66,    606.75],
-    mAS:[ 14240.34,  571181, 2425, 226233, 2.525,  20.14,   5458.73],
-    mAB:[ 22952.43,  944649, 4148, 328301, 2.877,  40.94,  11443.93],
-    mRT:[  1422.80,   59175,  331,  15526, 3.811,   1.69,    250.33],
-    mRB:[  3453.05,  144004,  839,  22092, 6.518,   6.27,   1578.58]}},
-  l7d:{label:'Last 7D', range:'Nov 29 – Dec 5, 2026', rows:{
-    rOP:[  3256.31,  125139,  857,  71483, 1.751,  18.28,   2770.57],
-    rFB:[  2954.01,  113050,  815,  64210, 1.761,  12.66,   2688.19],
-    rKW:[  4833.28,  165792, 1099,  79659, 2.081,  27.16,   5314.66],
-    rMX:[ 11648.70,  519365, 3192, 349727, 1.485,  56.95,   9743.83],
-    rRT:[   400.25,   17012,   82,   4579, 3.715,   1.53,    247.72],
-    rRB:[   288.61,   10708,   43,   2662, 4.023,   3.26,    435.24],
-    mAS:[  4350.28,  159392,  625,  69984, 2.278,   7.66,   2383.44],
-    mAB:[  5016.23,  192247,  871,  83854, 2.293,   9.57,   2366.07],
-    mRT:[   406.42,   16806,   93,   5005, 3.358,   1.07,    232.28],
-    mRB:[   561.48,   21639,  143,   5912, 3.660,   0.35,     59.67]}},
-  p7d:{label:'Prior 7D', range:'Nov 22 – Nov 28, 2026', rows:{
-    rOP:[  2683.40,   97439,  731,  53049, 1.837,   5.94,   1430.26],
-    rFB:[  2929.23,  109309,  794,  62429, 1.751,   8.91,   2143.92],
-    rKW:[  6417.54,  218629, 1510,  81021, 2.698,  13.44,   3764.10],
-    rMX:[ 13275.08,  558936, 3425, 299488, 1.866,  34.46,   8860.40],
-    rRT:[   528.69,   20908,  116,   5482, 3.814,   1.01,     83.57],
-    rRB:[   660.53,   25182,  128,   4450, 5.659,   1.22,    163.23],
-    mAS:[  3916.32,  155150,  681,  63546, 2.442,   3.36,   1101.41],
-    mAB:[  7128.31,  277248, 1276, 108757, 2.549,   6.10,   1786.22],
-    mRT:[   477.22,   18342,  119,   5519, 3.323,   0.00,      0.00],
-    mRB:[   889.59,   35850,  240,   8473, 4.231,   2.33,    171.64]}}
+  sl:{label:'Since Launch', range:'Nov 16 – Dec 15, 2026', rows:{
+    rOP:[ 12482.68,  409633, 3006, 171900, 2.383,  45.88,   9500.54],
+    rFB:[ 12099.80,  403030, 2855, 175002, 2.303,  44.22,   9751.73],
+    rKW:[ 23591.22,  709191, 4893, 223195, 3.177,  85.68,  20344.37],
+    rMX:[ 45863.21, 1776661,10799,1035237, 1.716, 174.49,  39059.40],
+    rRT:[  1912.47,   70356,  382,  10189, 6.905,   4.75,    879.84],
+    rRB:[  1762.59,   60215,  307,   7312, 8.235,   5.11,    837.56],
+    mAS:[ 19255.91,  776685, 3421, 298630, 2.601,  28.28,   7515.30],
+    mAB:[ 27535.87, 1159658, 5166, 394732, 2.938,  34.88,   8665.49],
+    mRT:[  2113.43,   88542,  503,  20813, 4.254,   3.32,    696.56],
+    mRB:[  4117.51,  172876, 1029,  25899, 6.675,   6.16,   1535.18]}},
+  l7d:{label:'Last 7D', range:'Dec 9 – Dec 15, 2026', rows:{
+    rOP:[  2682.29,   89355,  737,  43469, 2.056,   9.47,   2016.52],
+    rFB:[  2258.91,   76750,  532,  38266, 2.006,   7.20,   1448.31],
+    rKW:[  4533.21,  125278,  867,  50790, 2.467,  23.65,   6441.27],
+    rMX:[  6679.62,  259517, 1658, 187791, 1.382,  29.21,   7915.87],
+    rRT:[   337.76,   13559,   85,   4093, 3.313,   0.38,    161.32],
+    rRB:[   105.43,    2979,   17,   1549, 1.923,   0.45,    204.10],
+    mAS:[  3240.16,  122954,  618,  63818, 1.927,   2.70,    995.24],
+    mAB:[  2479.91,  114732,  515,  51456, 2.230,   3.33,    782.31],
+    mRT:[   494.37,   19870,  121,   6971, 2.850,   1.53,    246.93],
+    mRB:[   415.58,   16897,  119,   6046, 2.795,   0.81,    268.03]}},
+  p7d:{label:'Prior 7D', range:'Dec 2 – Dec 8, 2026', rows:{
+    rOP:[  3325.93,  122263,  858,  66075, 1.850,  10.38,   2331.58],
+    rFB:[  2783.47,  102296,  692,  56686, 1.805,  11.14,   2850.22],
+    rKW:[  4537.15,  175088, 1178,  73149, 2.394,  24.72,   5965.06],
+    rMX:[  9302.91,  382624, 2557, 239452, 1.598,  40.60,   9009.03],
+    rRT:[   335.47,   15404,   71,   4331, 3.557,   0.35,     72.17],
+    rRB:[   131.55,    5730,   23,   1733, 3.306,   0.33,     41.65],
+    mAS:[  4014.38,  165758,  718,  73907, 2.243,   7.47,   2696.22],
+    mAB:[  4242.03,  191281,  912,  78126, 2.448,   6.10,   1496.29],
+    mRT:[   434.11,   19719,  106,   6214, 3.173,   1.00,    378.42],
+    mRB:[   497.22,   22663,  136,   6889, 3.290,   0.25,     87.14]}}
 };
 
-// Creatives — Since Launch Nov 16 – Dec 5. [name, spend, imp, clicks, freq, platformRoas]
-// Reddit: Reddit Ads API (AD_ID, America/New_York), Meta: Meta Ads API (website_purchase_roas). Pulled Dec 7.
+// Creatives — Since Launch Nov 16 – Dec 15. [name, spend, imp, clicks, freq, platformRoas]
+// Reddit: Reddit Ads API (AD_ID, America/New_York), Meta: Meta Ads API (website_purchase_roas). Pulled Dec 16.
 const CREATIVES = [
   {key:'rOP', title:'Reddit Prospecting · Older Parents', freq:true, ads:[
-    ['Wrong Hands 30s (evergreen)', 1255.76, 40965, 286, 1.44, 1.60],
-    ['Wrong Hands 15s (evergreen)', 1386.27, 43621, 303, 1.37, 0.92],
-    ['Wrong Hands 6s (evergreen)', 1019.71, 32740, 272, 1.39, 0.00],
-    ['Newborn · A60+ (Text Msg)', 1865.93, 63432, 421, 1.33, 0.16],
-    ['Grandparents & Grandkids · A60+', 1128.95, 37995, 261, 1.26, 1.63],
-    ['Grandma with Baby (Legal Hand)', 1453.43, 45551, 315, 1.26, 1.40],
-    ['SMB with Laptop · Affordable Attorney UI', 922.35, 29318, 215, 1.20, 0.03]]},
+    ['Wrong Hands 30s (evergreen)', 1895.72, 59828, 426, 1.62, 2.41],
+    ['Wrong Hands 15s (evergreen)', 1869.56, 58218, 416, 1.47, 0.71],
+    ['Wrong Hands 6s (evergreen)', 1301.90, 41039, 343, 1.46, 0.44],
+    ['Newborn · A60+ (Text Msg)', 2327.56, 78244, 535, 1.38, 0.56],
+    ['Grandparents & Grandkids · A60+', 1541.89, 50184, 343, 1.32, 1.19],
+    ['Grandma with Baby (Legal Hand)', 2329.51, 71939, 550, 1.36, 0.88],
+    ['SMB with Laptop · Affordable Attorney UI', 1574.92, 50181, 393, 1.28, 0.62]]},
   {key:'rFB', title:'Reddit Prospecting · Family Builders / Sandwich Gen', freq:true, ads:[
-    ['Wrong Hands 15s (evergreen)', 1815.50, 57653, 435, 1.39, 0.27],
-    ['Wrong Hands 6s (evergreen)', 1545.16, 51288, 395, 1.40, 1.53],
-    ['Wrong Hands 30s (evergreen)', 971.62, 31538, 269, 1.28, 1.57],
-    ['Newborn (Text Msg)', 1318.00, 46061, 301, 1.29, 1.97],
-    ['Grandparents & Grandkids', 938.24, 32612, 242, 1.23, 1.03],
-    ['Grandma with Baby (Legal Hand)', 1397.18, 47298, 290, 1.28, 0.90],
-    ['SMB with Laptop · Affordable Attorney UI', 1173.38, 38557, 251, 1.20, 0.36]]},
+    ['Wrong Hands 15s (evergreen)', 2318.33, 73450, 548, 1.50, 0.38],
+    ['Wrong Hands 6s (evergreen)', 2011.55, 65139, 502, 1.49, 1.44],
+    ['Wrong Hands 30s (evergreen)', 1586.82, 48977, 390, 1.43, 1.44],
+    ['Newborn (Text Msg)', 1690.15, 58153, 377, 1.33, 1.72],
+    ['Grandparents & Grandkids', 1267.30, 42648, 303, 1.28, 1.70],
+    ['Grandma with Baby (Legal Hand)', 1783.47, 59439, 368, 1.32, 1.16],
+    ['SMB with Laptop · Affordable Attorney UI', 1706.13, 55224, 367, 1.25, 0.78]]},
   {key:'rKW', title:'Reddit Prospecting · Keywords/Communities (BFCM)', freq:true, ads:[
-    ['Grandbaby · Older Parents (Text Msg) · BFCM', 2830.83, 87302, 557, 1.65, 1.13],
-    ['Wrong Hands 30s · BFCM', 2647.59, 78028, 586, 1.69, 1.25],
-    ['Family Dinner · Sandwich Gen (Lifestyle) · BFCM', 3235.38, 97549, 638, 1.57, 0.91],
-    ['Grandma Grandchild Hug · Older Parents · BFCM', 3070.56, 94544, 661, 1.51, 1.03],
-    ['Wrong Hands 15s · BFCM', 2170.90, 63115, 465, 1.68, 1.37],
-    ['Dishes · Sandwich Gen (Text Msg) · BFCM', 2105.97, 62515, 395, 1.43, 1.29],
-    ['Wrong Hands 6s · BFCM', 1478.81, 42499, 309, 1.55, 1.08]]},
+    ['Grandbaby · Older Parents (Text Msg) · BFCM', 3248.91, 98951, 626, 1.69, 1.13],
+    ['Wrong Hands 30s · BFCM', 3382.81, 99934, 724, 1.83, 1.48],
+    ['Family Dinner · Sandwich Gen (Lifestyle) · BFCM', 4584.16, 138334, 914, 1.74, 1.03],
+    ['Grandma Grandchild Hug · Older Parents · BFCM', 4496.59, 137173, 991, 1.61, 1.04],
+    ['Wrong Hands 15s · BFCM', 3075.52, 91969, 680, 1.90, 1.42],
+    ['Dishes · Sandwich Gen (Text Msg) · BFCM', 2720.19, 81913, 536, 1.53, 1.26],
+    ['Wrong Hands 6s · BFCM', 2083.04, 60917, 422, 1.75, 1.08]]},
   {key:'rMX', title:'Reddit Prospecting Max', freq:true, ads:[
-    ['Asset Group 1 (dynamic, all creatives)', 37193.20, 1445364, 8609, 1.69, 0.82]]},
+    ['Asset Group 1 (dynamic, all creatives)', 46677.93, 1776660, 10799, 1.72, 0.84]]},
   {key:'rRT', title:'Reddit Retargeting · EP Page/Cart Abandoners', freq:true, ads:[
-    ['Mom & Baby (Legal Hand)', 420.06, 15523, 77, 2.99, 1.25],
-    ['Grandma & Grandkid · A60+', 391.73, 14033, 74, 2.84, 0.00],
-    ['Grandpa & Granddaughter (Trustpilot)', 394.66, 14026, 83, 2.80, 1.07],
-    ['Plain Background (Trustpilot graphic)', 266.88, 9228, 48, 2.16, 0.00]]},
+    ['Mom & Baby (Legal Hand)', 469.48, 17332, 89, 3.12, 1.12],
+    ['Grandma & Grandkid · A60+', 482.59, 17533, 88, 3.17, 0.00],
+    ['Grandpa & Granddaughter (Trustpilot)', 447.66, 15881, 91, 2.94, 0.94],
+    ['Plain Background (Trustpilot graphic)', 322.13, 11279, 63, 2.31, 2.08],
+    ['Split Screen 30s · UI Explainer (new Dec 7)', 135.24, 4829, 27, 1.96, 3.22],
+    ['Split Screen 60s · UI Explainer (new Dec 7)', 93.84, 3502, 24, 1.70, 0.00]]},
   {key:'rRB', title:'Reddit Retargeting · EP Page/Cart (BFCM)', freq:true, ads:[
-    ['20% Off Holiday Sale (Text Only)', 577.13, 19865, 97, 4.35, 0.04],
-    ['Soccer Mom · Sandwich Gen (Push Notif)', 375.90, 13154, 74, 3.50, 3.96],
-    ['Young Mom at Home · Family Builders (Push Notif)', 336.34, 11558, 61, 2.95, 0.00],
+    ['20% Off Holiday Sale (Text Only)', 643.51, 21995, 108, 4.46, 0.03],
+    ['Soccer Mom · Sandwich Gen (Push Notif)', 422.74, 14563, 82, 3.59, 3.52],
+    ['Young Mom at Home · Family Builders (Push Notif)', 365.04, 12523, 63, 3.02, 0.00],
     ['Holiday Hug · Older Parents (Push Notif)', 331.30, 11134, 54, 3.07, 0.05]]},
   {key:'mAS', title:'Meta ASC Prospecting · Personal Services', freq:true, ads:[
-    ['Family Heirloom · FB/Sandwich Gen (Text Msg)', 9222.72, 353590, 1295, 2.31, 0.10],
-    ['Baby Photo · Older Parents (Text Msg)', 4693.81, 217591, 1130, 1.90, 0.12]]},
+    ['Family Heirloom · FB/Sandwich Gen (Text Msg)', 12474.66, 474102, 1831, 2.35, 0.11],
+    ['Baby Photo · Older Parents (Text Msg)', 6485.59, 302583, 1590, 1.95, 0.14]]},
   {key:'mAB', title:'Meta ASC Prospecting · Personal Services (BFCM)', freq:true, ads:[
-    ['Wrong Hands 6s · BFCM', 8766.42, 366159, 1582, 2.54, 0.78],
-    ['Wrong Hands 15s · BFCM', 3620.04, 152260, 646, 1.96, 0.88],
-    ['Wrong Hands 30s · BFCM', 3055.70, 110943, 588, 1.76, 0.38],
-    ['Grandma Grandchild Hug · Older Parents · BFCM', 2790.84, 104986, 612, 1.67, 0.36],
-    ['Family Dinner · Sandwich Gen · BFCM', 1964.65, 95173, 333, 1.70, 0.27],
-    ['Dishes · Sandwich Gen (Text Msg) · BFCM', 1506.48, 59395, 198, 1.53, 0.24],
-    ['Grandbaby · Older Parents (Text Msg) · BFCM', 1307.75, 55733, 189, 1.42, 0.40]]},
+    ['Wrong Hands 6s · BFCM', 11402.04, 494911, 2153, 2.64, 0.69],
+    ['Wrong Hands 15s · BFCM', 4518.16, 197109, 850, 2.07, 1.11],
+    ['Wrong Hands 30s · BFCM', 3482.53, 128887, 683, 1.74, 0.34],
+    ['Grandma Grandchild Hug · Older Parents · BFCM', 3172.43, 119077, 719, 1.66, 0.39],
+    ['Family Dinner · Sandwich Gen · BFCM', 2054.32, 99961, 354, 1.68, 0.26],
+    ['Dishes · Sandwich Gen (Text Msg) · BFCM', 1559.95, 62017, 211, 1.51, 0.23],
+    ['Grandbaby · Older Parents (Text Msg) · BFCM', 1350.34, 57695, 196, 1.44, 0.39]]},
   {key:'mRT', title:'Meta Retargeting · EP Page/Cart Abandoners', freq:true, ads:[
-    ['True/False 34s · Expensive & Complicated', 703.01, 28307, 153, 2.53, 0.26],
-    ['Baby Book · Start Your Will/Trust', 267.78, 11461, 66, 3.14, 0.00],
-    ['User Friendly & Fast (Trustpilot)', 212.17, 10215, 44, 3.35, 0.25],
-    ['True/False 22s · Expensive & Complicated', 173.03, 6140, 54, 1.79, 3.36],
-    ['Grandpa & Granddaughter (Trustpilot)', 18.58, 936, 5, 2.16, null],
-    ['Multi-Gen Family (Lifestyle)', 11.84, 847, 8, 3.10, null],
-    ['Dad & Daughter · Start in Minutes', 13.37, 687, 1, 2.08, 2.37],
-    ['Grandparents & Grandkids · A60+', 8.30, 582, 0, 2.26, null]]},
+    ['True/False 34s · Expensive & Complicated', 1044.91, 42481, 225, 2.88, 0.23],
+    ['Baby Book · Start Your Will/Trust', 289.94, 12535, 70, 3.20, 0.00],
+    ['User Friendly & Fast (Trustpilot)', 287.85, 13995, 61, 3.33, 0.20],
+    ['True/False 22s · Expensive & Complicated', 200.48, 7268, 61, 1.84, 2.90],
+    ['Split Screen 60s · UI Explainer (new Dec 7)', 153.55, 5002, 40, 2.04, 0.03],
+    ['Split Screen 30s · UI Explainer (new Dec 7)', 72.85, 2840, 23, 1.61, null],
+    ['Grandpa & Granddaughter (Trustpilot)', 27.31, 1399, 6, 2.16, null],
+    ['Multi-Gen Family (Lifestyle)', 14.15, 1201, 13, 3.45, null],
+    ['Dad & Daughter · Start in Minutes', 23.04, 1129, 3, 2.25, 1.37],
+    ['Grandparents & Grandkids · A60+', 9.32, 692, 1, 2.25, null]]},
   {key:'mRB', title:'Meta Retargeting · EP Page/Cart (BFCM)', freq:true, ads:[
-    ['Holiday Hug · Older Parents (Push Notif)', 1382.74, 56747, 402, 4.23, 1.50],
-    ['Young Mom at Home · Family Builders (Push Notif)', 956.05, 42139, 239, 4.44, 2.48],
-    ['20% Off Holiday Sale (Text Only)', 845.90, 33599, 136, 3.16, 0.53],
-    ['Soccer Mom · Sandwich Gen (Push Notif)', 272.68, 11519, 62, 2.74, null]]}
+    ['Holiday Hug · Older Parents (Push Notif)', 1863.27, 78567, 540, 4.56, 1.13],
+    ['Young Mom at Home · Family Builders (Push Notif)', 1038.12, 46069, 259, 4.49, 2.71],
+    ['20% Off Holiday Sale (Text Only)', 929.67, 35944, 158, 3.14, 0.49],
+    ['Soccer Mom · Sandwich Gen (Push Notif)', 287.54, 12296, 72, 2.78, null]]}
 ];
 
-// Deduplicated Reddit reach (Reddit Ads API, America/New_York, pulled Dec 7).
+// Deduplicated Reddit reach (Reddit Ads API, America/New_York, BFCM + evergreen ad groups only, pulled Dec 16).
 // [impressions, reach] from the same pull so frequency = imp / reach is internally consistent.
 // Meta API cannot dedupe a subset of ad sets inside a shared campaign, so Meta buckets sum ad-set reach (upper bound).
 const DEDUP = {
-  sl: {rPRS:[2569546,1118490], rRET:[108521,10160], rTOT:[2678067,1132160],
-       camp:{'Reddit PROS Qstart':[1124181,371687],'Reddit PROS Max':[1445365,856995],'Reddit RET':[108521,10160]}},
-  l7d:{rPRS:[923346,481772], rRET:[27720,4968], rTOT:[951066,488157],
-       camp:{'Reddit PROS Qstart':[403981,173474],'Reddit PROS Max':[519365,349727],'Reddit RET':[27720,4968]}},
-  p7d:{rPRS:[984313,400135], rRET:[46090,6479], rTOT:[1030403,407130],
-       camp:{'Reddit PROS Qstart':[425377,152805],'Reddit PROS Max':[558936,299488],'Reddit RET':[46090,6479]}}
+  sl: {rPRS:[3298515,1353246], rRET:[130571,11703], rTOT:[3429086,1369135],
+       camp:{'Reddit PROS Qstart':[1521854,446837],'Reddit PROS Max':[1776661,1035237],'Reddit RET':[130571,11703]}},
+  l7d:{rPRS:[550900,264854], rRET:[16538,4428], rTOT:[567438,268576],
+       camp:{'Reddit PROS Qstart':[291383,101574],'Reddit PROS Max':[259517,187791],'Reddit RET':[16538,4428]}},
+  p7d:{rPRS:[782271,359714], rRET:[21134,4525], rTOT:[803405,364941],
+       camp:{'Reddit PROS Qstart':[399647,155029],'Reddit PROS Max':[382624,239452],'Reddit RET':[21134,4525]}}
 };
 // returns {reach, freq, dedup:boolean}
 function reachFor(kind,id,sumObj){
@@ -446,7 +450,7 @@ function renderCards(){
   var b=bucketRows(CUR_KEY), p=CUR_KEY==='l7d'?bucketRows('p7d'):null;
   document.getElementById('cardsPRS').innerHTML=b.filter(function(x){return x.type==='PRS';}).map(function(x){var i=b.indexOf(x);return buildCard(x,p?p[i]:null);}).join('');
   document.getElementById('cardsRET').innerHTML=b.filter(function(x){return x.type==='RET';}).map(function(x){var i=b.indexOf(x);return buildCard(x,p?p[i]:null);}).join('');
-  document.getElementById('cardFoot').innerHTML='Reddit Prospecting = Older Parents + Family Builders/Sandwich + Keywords/Communities (BFCM) + Reddit Max. Meta Prospecting = ASC Personal Services + ASC Personal Services (BFCM). Retargeting buckets = evergreen + BFCM EP Page/Cart Abandoners ad sets. Reddit reach and frequency are deduplicated across the bucket&rsquo;s ad sets (Reddit Ads API). Meta reach marked &asymp; sums ad-set reach and overstates unique people, because the Meta API can&rsquo;t dedupe a subset of ad sets inside a shared campaign. Top-line Reach adds Reddit (deduped) and Meta (summed) and does not dedupe across platforms.';
+  document.getElementById('cardFoot').innerHTML='Reddit Prospecting = Older Parents + Family Builders/Sandwich + Keywords/Communities (BFCM) + Reddit Max. Meta Prospecting = ASC Personal Services + ASC Personal Services (BFCM). Retargeting buckets = evergreen + BFCM EP Page/Cart Abandoners ad sets. The separate EP Holiday ad sets that launched Dec 7 are not included. Reddit reach and frequency are deduplicated across the bucket&rsquo;s ad sets (Reddit Ads API). Meta reach marked &asymp; sums ad-set reach and overstates unique people, because the Meta API can&rsquo;t dedupe a subset of ad sets inside a shared campaign. Top-line Reach adds Reddit (deduped) and Meta (summed) and does not dedupe across platforms.';
 }
 
 function renderAdsetTable(){
